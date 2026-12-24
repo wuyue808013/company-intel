@@ -1,6 +1,6 @@
 ---
 name: company-intel
-description: 输入公司名称，产出一份带置信度评级、可溯源的「公司真实度 + 在招岗位」情报报告：工商基础信息、真实性核验（皮包/外包/收费实习等坑）、融资轮次、股权关系、高管、校招/实习/社招在招岗位与需求解读、面试高频题、上班制度与福利，可选按 JD 做简历匹配重排。当用户要求查询、核实某家公司（是否靠谱、是不是外包/骗子公司、什么来头），了解某公司校招/实习/社招岗位、面试题、薪资福利待遇，或让 AI 对照岗位改简历时触发。Use when asked to look up, verify, or investigate a company (is it legit? real business? outsourcing? scam?), find its open jobs (campus / internship / full-time), interview questions, salary & benefits, or tailor a resume to a job description. Also triggers on `/company-intel`.
+description: 输入公司名称，产出一份带置信度评级、可溯源的「公司真实度 + 在招岗位」情报报告：工商基础信息、真实性核验（皮包/外包/收费实习等坑）、融资轮次、股权关系、高管、校招/实习/社招在招岗位与需求解读、面试高频题、上班制度与福利，可选按 JD 做简历匹配重排。也支持**反向找岗**：用户不知道投哪家公司时，输入「技能 + 城市」，按公司规模分层列出在招的合适岗位，并用真实性初筛剔除皮包/外包/收费实习公司。当用户要求查询、核实某家公司（是否靠谱、是不是外包/骗子公司、什么来头），了解某公司校招/实习/社招岗位、面试题、薪资福利待遇，让 AI 对照岗位改简历，或给出技能和城市让 AI 找「有哪些公司值得投 / 附近有哪些正常公司招这个岗」时触发。Use when asked to look up, verify, or investigate a company (is it legit? real business? outsourcing? scam?), find its open jobs (campus / internship / full-time), interview questions, salary & benefits, tailor a resume to a job description, or find companies hiring for given skills in a given city, filtered for credibility and grouped by size. Also triggers on `/company-intel`.
 ---
 
 # Company Intel（企业情报 · 真实度核验 · 岗位查找）
@@ -25,8 +25,17 @@ description: 输入公司名称，产出一份带置信度评级、可溯源的�
 - 「校招 / 实习 / 面试 / 待遇 / 福利 / 加班 / 融资 / 上市」并带公司名。
 - 「这家公司是不是外包 / 皮包 / 骗子公司 / 劳务派遣 / 收费实习」。
 - 显式 `/company-intel` 或「用 company-intel 查……」。
+- **反向找岗**：给出「技能 / 专业 + 城市」（没有具体公司名），问「有哪些公司招」「附近有什么正常公司」「按我的技能推荐几家靠谱的」。
 
-## Workflow
+## 两种模式（先判断，别用错）
+
+| 用户给的是 | 走哪个模式 |
+|---|---|
+| 一个（或多个）**具体公司名** | **模式 A：单公司情报报告** → 下面 Workflow Step 1–11 |
+| **技能 / 专业 + 城市**，没有指定公司 | **模式 B：反向找岗** → 按 `references/job-discovery.md` 输出「按规模分层的正常公司清单」 |
+| 两者都有（如「广州有哪些做嵌入式的公司，顺便查下 XX 公司」） | 先出模式 B 清单，再对点名的那家出模式 A 报告 |
+
+## Workflow（模式 A：单公司情报报告）
 
 ### Step 1 — 规范化公司名
 - 识别是简称 / 全称 / 集团 / 上市公司名；先 WebSearch 确认标准工商全称（如「字节跳动」→「北京字节跳动科技有限公司」），避免同名误导。
@@ -95,7 +104,36 @@ description: 输入公司名称，产出一份带置信度评级、可溯源的�
 - 用户不懂技术（如文科生、非技术岗）时：用大白话写结论，专业词首次出现加括号解释；不堆工商术语。
 - 末尾放免责声明。
 
-## 输出模板
+## Workflow（模式 B：反向找岗 · 按技能和城市找正常公司）
+
+用户没给公司名，只给技能和城市时走这条路，细则与模板见 `references/job-discovery.md`。
+
+### B1 — 补齐画像（只问 1 轮）
+确认：技能栈/专业、城市、目标类型（实习/校招/社招）；选填项（年级、行业、规模偏好、薪资底线）缺了不追问，有就用。缺必填项才问，问完直接开工。
+
+### B2 — 技能 → 岗位 → 公司（检索式 8–12 组）
+用「技能词/岗位同义词 × 城市 × 实习/校招/应届」组合检索，渠道同 `job-search.md` 第一节；每出现一次「公司 + 在招岗位」记一条，同公司多岗位合并。
+
+### B3 — 真实性初筛（硬门槛，先筛后排）
+每家做 5 项快查：① 工商能否查到 ② 参保人数是否与宣称相符 ③ 招聘主体是否与工商一致 ④ 司法/失信/行政处罚 ⑤ 舆情红线（收费实习/培训贷/押金/外包）。
+- 正常（A/B）→ 进正常清单；
+- 信息少但没红线（C）→ 可进，但标「存疑 · 投递前先核实合同主体和社保」；
+- D 级或命中任一红线 → **剔除，只进「避坑区」并写原因，不许混进正常清单**。
+
+### B4 — 规模分层与排序
+口径优先参保人数 → 平台/官网标注 → 上市/融资兜底（报告写明口径）。
+- 大型：≥1000 人 或 上市/知名大厂
+- 中型：200–999 人
+- 小型/初创：<200 人但有正常经营证据
+排序：按用户偏好（未指定则 大→中→小），同层内按技能匹配度 → 真实性等级。
+
+### B5 — 输出与自检
+- 用 `references/job-discovery.md` 的模板：顶部画像+口径+结论 → 三张分层表（公司/规模/真实性/在招岗位含来源与发布时间/匹配点/缺口）→ 避坑区 → 下一步 → 免责声明。
+- 正常公司目标 6–15 家；不足就如实写「受公开检索限制，仅找到 N 家」。
+- **不得编造公司名、岗位、链接**（同原则 6）。
+- 自检用 `references/job-discovery.md` 的「模式 B 自检清单」（`scorecard.py` 只校验单公司报告，不适用于本模式）。
+
+## 输出模板（模式 A）
 
 ```
 # 【公司全称】企业情报报告
@@ -179,6 +217,7 @@ description: 输入公司名称，产出一份带置信度评级、可溯源的�
 - `references/data-sources.md`：各字段对应数据源、检索式、抓取注意事项（必读）。
 - `references/credibility.md`：真实性核验评分表、红旗清单、等级标准（必读）。
 - `references/job-search.md`：岗位查找渠道、三类岗位写法、门槛判断、假岗位识别（必读）。
+- `references/job-discovery.md`：**反向找岗**（技能+城市 → 按规模列正常公司、真实性初筛、避坑区、输出模板与自检）（模式 B 必读）。
 - `references/resume-match.md`：简历匹配与重排规则（可选模块）。
 - `references/quickstart-nocode.md`：零代码上手指南 + 人工自检清单（用户不会 Python 时用）。
 - `scripts/scorecard.py`：报告自检脚本（**可选**，不能执行就用人工自检清单）。
