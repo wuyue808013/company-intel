@@ -58,6 +58,15 @@ def table_rows(text: str):
     return rows
 
 
+def section(text: str, keyword: str) -> str:
+    """取包含 keyword 的二级小节正文（到下一个 '## ' 为止）。"""
+    idx = text.find(keyword)
+    if idx < 0:
+        return ""
+    nxt = text.find("\n## ", idx + len(keyword))
+    return text[idx:] if nxt < 0 else text[idx:nxt]
+
+
 def check(text: str):
     items = []
     t = text
@@ -104,6 +113,21 @@ def check(text: str):
     for cat in ("校招", "实习", "社招"):
         ok = cat in t
         items.append((f"岗位含「{cat}」类", 4, ok, f"缺少「{cat}」岗位" if not ok else ""))
+
+    # 8) 岗位区块质量：发布时间、门槛判断
+    jobs = section(t, "在招岗位")
+    pub = bool(re.search(r"(发布(于|时间|日期)?|更新(于|日期)|截至\s*20\d{2})", jobs))
+    items.append(("岗位含发布时间/更新日期", 4, pub,
+                  "岗位没写发布时间，页面没写也要写「未标注发布时间（检索日 YYYY-MM-DD 在招）」" if not pub else ""))
+    threshold = "门槛" in jobs
+    items.append(("岗位含门槛判断（年级/学历/院校）", 4, threshold,
+                  "岗位缺少「门槛判断」（大一能不能投、卡不卡院校、要不要硕士）" if not threshold else ""))
+
+    # 9) 面试题含通用题
+    interview = section(t, "面试常见问题")
+    generic = "通用" in interview
+    items.append(("面试题含「通用题」", 4, generic,
+                  "面试题缺「通用题」（自我介绍/为什么这家/职业规划，即使样本少也要给 3 条）" if not generic else ""))
 
     total_w = sum(w for _, w, _, _ in items)
     earned = sum(w for _, w, ok, _ in items if ok)
