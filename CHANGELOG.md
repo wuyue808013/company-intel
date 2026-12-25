@@ -1,5 +1,32 @@
 # Changelog
 
+## v2.5.0 (2026-12-25)
+
+**多国本地化**：从「美/英为主」扩展到日本、韩国、俄罗斯、法国、德国（Tier 1 完整支持，含本地语言模板），并把「必须用当地可靠来源、拿不到必须说明」写成硬规则。
+
+- 新增 `references/countries.md`：Tier 1 七国（日/韩/俄/法/德/英/美）的本地官方登记处、交易所披露、当地招聘平台、当地员工评价站、字段口径、本地红旗、当地语言检索词；Tier 2 国家/地区速查表；**来源分级 L1–L4**；**当地来源拿不到时的降级协议**（写明原因 + 置信度不得标「高」+ 真实性最高 C）。
+- 新增 5 个本地语言模板：`template-ja.md`（日语）、`template-ko.md`（韩语）、`template-fr.md`（法语）、`template-ru.md`（俄语）、`template-de.md`（德语），结构与中/英模板一致，均内嵌「本地权威来源」核查区块。
+- `template-en.md`：新增 `Local Sources Check` 区块与「本地来源优先」硬规则。
+- `SKILL.md`：原则 9 改为三档语言规则（跟随提问语言 / 当地语言全文 / 当地语言速览）；原则 10 扩为各国口径；新增原则 11（必须用当地可靠来源 + 当地语言重搜 + 降级协议）；Step 1/2/3/7/8/9/11 与输出模板、Resources 同步。
+- `references/credibility.md`：新增第六节「各国口径与本地红旗」（日/韩/俄/法/德/英/美 的资本、人员、法人代表、注册号口径与本地红旗）。
+- `references/job-search.md` / `job-discovery.md` / `data-sources-global.md`：补当地招聘平台、当地语言检索式与本地化真实性初筛。
+- `scripts/scorecard.py`：支持 **7 种语言自动识别**（中/英/日/韩/法/俄/德），新增「本地权威来源核查」检查项（21 项），章节识别改为按 `## ` 标题匹配。
+- 新增 `examples/sample_ja_company.md`（日文 A 级样例，虚构公司）；三份中文/英文样例补本地来源核查区块，全部 100/100。
+- `README.md` / `references/quickstart-nocode.md`：支持国家与语言说明、当地语言提问示例、Tier 2 无模板的诚实边界。
+
+## v2.4.0 (2026-12-25)
+
+**国际化**：从「只查中国公司」升级为「中国 + 海外公司都能查」，英文提问出英文报告。
+
+- 新增 `references/data-sources-global.md`：美国（州注册处 / SEC EDGAR / OpenCorporates）、英国（Companies House）、欧盟/加/澳/新/中国香港等注册信息、司法监管、融资、股权、高管、岗位、面试、待遇、诈骗信号与英文检索式。
+- 新增 `references/template-en.md`：英文报告固定模板（字段与中文章节一一对应）。
+- `SKILL.md`：新增原则 9（语言跟随用户 + 按地区选数据源）、原则 10（海外字段不硬套中国口径：注册资本/参保人数/法定代表人 → entity type + authorized shares / headcount / CEO）；Step 1 增「判地区」；Step 2–9 补海外数据源与口径；Resources 增两个新文件。
+- `references/credibility.md` 新增第五节「海外公司口径适配」：同一张 100 分评分表换成海外取数口径（headcount、注册处 status、法院/监管记录、Glassdoor/Reddit 舆情），美国注册代理地址不单独当红旗，并补海外红旗（无薪实习、ghost job、培训费、H-1B 虚假承诺、1099 误分类）。
+- `references/job-search.md` / `job-discovery.md`：补海外渠道（careers 页 / LinkedIn / Indeed / Glassdoor / Handshake / Wellfound / YC）与海外门槛（work authorization / visa sponsorship / degree / years）。
+- `scripts/scorecard.py`：支持中/英文报告自动识别与 20 项同等检查（英文报告也能 0–100 打分）。
+- 新增 `examples/sample_en_company.md`（英文 A 级样例，虚构公司）；README 增加 English 章节与目录结构更新。
+- `references/quickstart-nocode.md`：补英文提问与海外公司示例。
+
 ## v2.3.0 (2026-12-24)
 
 新增**模式 B：反向找岗**（不知道投哪家公司时用）：

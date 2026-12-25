@@ -10,6 +10,14 @@
 4. 猎聘 / 智联 / 拉勾（社招补充）。
 5. 高校就业网 / 宣讲会页面（只对校招补时间线有用）。
 
+**海外公司渠道换成（各国本地平台清单见 `countries.md` 第四、五节）：**
+
+1. 公司官方 careers 页（Workday / Greenhouse / Lever / Ashby / SmartRecruiters）或本地语「採用 / 채용 / recrutement / Karriere / вакансии」页面——最权威。
+2. **当地主流招聘平台优先**：日本 ハローワーク / リクナビ / マイナビ / Wantedly / doda；韩国 사람인 / 잡코리아 / 원티드 / 인크루트；俄罗斯 hh.ru / SuperJob / Habr Career（LinkedIn 在俄被屏蔽）；法国 France Travail / Welcome to the Jungle / Apec / JobTeaser；德国 StepStone / Arbeitsagentur Jobbörse / Xing / Absolventa；英国 Reed / Totaljobs / Gradcracker；美国 Handshake / Indeed / LinkedIn；其他见 `countries.md` 第五节。
+3. 国际平台 LinkedIn Jobs、Indeed、Glassdoor Jobs——**只作补充**，只有国际站岗位时要写「仅国际平台可见，未见当地平台佐证」。
+4. 初创：Wellfound / AngelList、Y Combinator「Work at a Startup」。
+5. 检索式用**当地语言**：`「{会社名}」 採用 インターン`、`「{회사명}」 채용 인턴`、`« {société} » recrutement stage`、`"{Firma}" Stellenangebote Praktikum`、`« {компания} » вакансии стажировка`；英文 `"{company}" careers`、`site:linkedin.com/jobs "{company}"`。
+
 ## 二、岗位记录字段（每个岗位一行，缺则写「未公开」）
 
 | 字段 | 说明 |
@@ -34,6 +42,7 @@
 - **院校**：写「双一流 / 985/211 优先」→ 非双非仍可投但优先级降；只写「本科」→ 不卡。
 - **技能**：硬性技能栈必须逐条对照候选人现有能力，标「具备 / 部分具备 / 缺口」。
 - **时间**：实习要求的每周到岗天数、持续月数，是否与在校课程冲突（寒暑假实习要特别标注）。
+- **海外岗位另看**：work authorization / visa sponsorship（是否 sponsor H-1B / OPT / TN / 工签）、degree 要求（Bachelor / Master / PhD）、years of experience、year in school（Freshman–Senior）、target school 偏好、是否需要 relocation；**日本** 学年・新卒区分・インターン参加条件；**韩国** 신입 / 경력 / 인턴 지원 자격；**法国** Stage 的年级要求与 gratification；**德国** Praktikum 是否必修（Pflichtpraktikum）与时长。结论同样写「可投 / 需冲刺 / 不建议」。
 
 ## 四、需求解读写法
 

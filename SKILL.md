@@ -1,6 +1,6 @@
 ---
 name: company-intel
-description: 输入公司名称，产出一份带置信度评级、可溯源的「公司真实度 + 在招岗位」情报报告：工商基础信息、真实性核验（皮包/外包/收费实习等坑）、融资轮次、股权关系、高管、校招/实习/社招在招岗位与需求解读、面试高频题、上班制度与福利，可选按 JD 做简历匹配重排。也支持**反向找岗**：用户不知道投哪家公司时，输入「技能 + 城市」，按公司规模分层列出在招的合适岗位，并用真实性初筛剔除皮包/外包/收费实习公司。当用户要求查询、核实某家公司（是否靠谱、是不是外包/骗子公司、什么来头），了解某公司校招/实习/社招岗位、面试题、薪资福利待遇，让 AI 对照岗位改简历，或给出技能和城市让 AI 找「有哪些公司值得投 / 附近有哪些正常公司招这个岗」时触发。Use when asked to look up, verify, or investigate a company (is it legit? real business? outsourcing? scam?), find its open jobs (campus / internship / full-time), interview questions, salary & benefits, tailor a resume to a job description, or find companies hiring for given skills in a given city, filtered for credibility and grouped by size. Also triggers on `/company-intel`.
+description: 输入公司名称，产出一份带置信度评级、可溯源的「公司真实度 + 在招岗位」情报报告：工商基础信息、真实性核验（皮包/外包/收费实习等坑）、融资轮次、股权关系、高管、校招/实习/社招在招岗位与需求解读、面试高频题、上班制度与福利，可选按 JD 做简历匹配重排。也支持**反向找岗**：用户不知道投哪家公司时，输入「技能 + 城市」，按公司规模分层列出在招的合适岗位，并用真实性初筛剔除皮包/外包/收费实习公司。当用户要求查询、核实某家公司（是否靠谱、是不是外包/骗子公司、什么来头），了解某公司校招/实习/社招岗位、面试题、薪资福利待遇，让 AI 对照岗位改简历，或给出技能和城市让 AI 找「有哪些公司值得投 / 附近有哪些正常公司招这个岗」时触发。Use when asked to look up, verify, or investigate a company (is it legit? real business? outsourcing? scam?), find its open jobs (campus / internship / full-time), interview questions, salary & benefits, tailor a resume to a job description, or find companies hiring for given skills in a given city, filtered for credibility and grouped by size. Supports both Chinese and overseas companies (US / UK / EU / Canada / Australia / Singapore / Hong Kong, China); the report is written in the user's language (Chinese question → Chinese report, English question → English report). Also triggers on `/company-intel`.
 ---
 
 # Company Intel（企业情报 · 真实度核验 · 岗位查找）
@@ -17,6 +17,19 @@ description: 输入公司名称，产出一份带置信度评级、可溯源的�
 6. **来源可核对 + 防幻觉（硬规则）**：URL、岗位编号/链接、帖子 ID、引用数字必须来自本次检索实际看到的原文；不能确认的一律不写链接/编号，改写成「来源站名 + 标题或描述」，并标「未能核实原文」。日期统一 `YYYY-MM-DD`；只有「2026-11」这种粗粒度就照原样写；页面没写发布时间的岗位写「未标注发布时间（检索日 YYYY-MM-DD 在招）」。
 7. **给结论**：报告顶部必须给出「真实性结论」（A/B/C/D 四级）和数据置信度（高/中/低），不做无结论的罗列。
 8. **隐私边界**：只查企业公开信息，不查员工个人、不做人肉；**报告不写用户真名**（用「你」/「用户」），只保留必要背景（年级、目标岗位）。
+9. **语言与地区跟随用户（三档规则）**：
+   - **默认**：用户用中文问 → 中文报告；用英文问 → 英文报告（`references/template-en.md`）。公司注册地在中国大陆 → `references/data-sources.md`；海外 → `references/data-sources-global.md` + `references/countries.md`（**国家详情与本地源以 `countries.md` 为准**）。**不要拿爱企查硬查外国公司**；地区拿不准先搜一次确认。
+   - **当地语言全文**：用户用日/韩/法/俄/德文提问，或说「用当地语言 / 当地版本 / 現地語で / 현지어로 / en français / по-русски / auf Deutsch」→ 整篇用公司所在国语言，套对应模板：日 `template-ja.md`、韩 `template-ko.md`、法 `template-fr.md`、俄 `template-ru.md`、德 `template-de.md`、英 `template-en.md`；中国公司用本文件中文模板。
+   - **当地语言速览**：报告语言与公司所在国语言不同、且用户没要当地语言全文时，主报告用用户语言，并在「0. 一句话结论」后加 10–15 行**当地语言速览**（结论 / 红旗 / 投递建议，用公司所在国语言写），方便给当地 HR 或当地人看。若该国没有对应模板（西班牙、意大利、荷兰、巴西、中东、东南亚等）→ 速览用英文，并注明「暂无该国语言模板」；**不要硬写不熟的语言**。
+   - 用户明确要「中英双语 / 双语报告」→ 主体按提问语言，另一语言只给摘要，不整篇复制两份。
+10. **各国字段口径不硬套中国口径**：美国/英国/日本/韩国/法国/德国/俄罗斯公司没有「注册资本（认缴/实缴）」「参保人数」「法定代表人」这套中国字段——按 `references/countries.md` 第四节与 `references/credibility.md` 第五节/第六节替代：日本 資本金 + 従業員数 + 代表取締役 + 法人番号；韩国 자본금 + 직원 수 + 대표이사 + 사업자등록번호；俄罗斯 уставный капитал + численность + генеральный директор + ИНН/ОГРН；法国 capital social + effectif + représentant légal + SIREN/SIRET；德国 Stammkapital + Mitarbeiterzahl + Geschäftsführer + HRB；英美用 entity type + authorized/issued shares、headcount、CEO/director。美国注册代理地址、英国注册代理地址是常态，**不单独当红旗**。
+11. **必须用当地可靠来源；做不到 / 搜不到必须明说（硬规则）**：
+    - 来源优先级（`countries.md` 第二节）：**L1 当地官方**（登记处 / 税务局 / 证监会 / 交易所披露 / 法院 / 劳动监管）> **L2 当地招聘平台或公司本地官网** > **L3 当地员工评价站与当地媒体** > **L4 国际聚合**（OpenCorporates / LinkedIn / Glassdoor 全球站 / Crunchbase / Indeed 全球站）。
+    - 注册 / 资本 / 法人 / 员工数 / 上市状态 → 至少 1 条 L1，尽量 2 条独立来源；岗位 → 至少 1 条 L2；员工口碑 → 优先 L3。
+    - **硬性禁止**：只凭 L4 国际聚合站或英文二手摘要就下「真实性 A/B」；用国际站岗位冒充「当地在招岗位」；把「没搜到」写成「不存在 / 骗子公司」。
+    - 报告必须含**本地权威来源核查**区块（每种语言模板里已固定），逐项写：来源名 / 已取得·部分取得·未取得 / 说明（拿到什么、拿不到的原因：需登录、付费墙、验证码、不开放公开查询、无搜索结果、境外无法访问、语言障碍 / 用什么替代）。
+    - **当地语言再试一次**：用用户语言/英文搜不到当地信息时，必须换当地语言关键词重试（见 `countries.md` 第六节，如 `「{会社名}」 法人番号`、`「{회사명}」 사업자등록번호`、`« {société} » SIREN`、`「{компания}」 ИНН ОГРН`、`"{Firma}" Handelsregister`）；仍无结果才写「以当地语言检索（词：…）仍未检索到」。
+    - **降级协议**（`countries.md` 第三节）：当地官方源一项都没拿到 → 数据置信度**不得标「高」**（标中或低），顶部与结论段写明「未能核实当地官方登记，结论基于二手来源，仅供参考」，真实性最高只能到 C；官方站被登录墙/付费墙/屏蔽挡住 → 写明具体原因与替代来源；Tier 2 小语种无模板 → 写明「暂无该国语言模板，未输出当地语言全文」。
 
 ## 触发识别
 
@@ -25,6 +38,7 @@ description: 输入公司名称，产出一份带置信度评级、可溯源的�
 - 「校招 / 实习 / 面试 / 待遇 / 福利 / 加班 / 融资 / 上市」并带公司名。
 - 「这家公司是不是外包 / 皮包 / 骗子公司 / 劳务派遣 / 收费实习」。
 - 显式 `/company-intel` 或「用 company-intel 查……」。
+- **外语 / 当地语言**：用日 / 韩 / 法 / 俄 / 德文提问，或要求「用当地语言写 / 当地版本 / 現地語で / 현지어로 / en français / по-русски / auf Deutsch」。
 - **反向找岗**：给出「技能 / 专业 + 城市」（没有具体公司名），问「有哪些公司招」「附近有什么正常公司」「按我的技能推荐几家靠谱的」。
 
 ## 两种模式（先判断，别用错）
@@ -37,18 +51,25 @@ description: 输入公司名称，产出一份带置信度评级、可溯源的�
 
 ## Workflow（模式 A：单公司情报报告）
 
-### Step 1 — 规范化公司名
-- 识别是简称 / 全称 / 集团 / 上市公司名；先 WebSearch 确认标准工商全称（如「字节跳动」→「北京字节跳动科技有限公司」），避免同名误导。
-- 上市公司记录股票代码与交易所。
-- 同时记录「招聘主体名」（招聘页/合同上的签约公司名），后面要和工商主体比对——**不一致就是重要信号**。
+### Step 1 — 规范化公司名 + 判国家 + 定语言
+- **先判国家**：看公司名写法、注册地址、官网域名（`.jp` / `.co.kr` / `.ru` / `.fr` / `.de` / `.co.uk` …）、上市交易所、招聘页语言。中国 → `data-sources.md`；海外 → `data-sources-global.md` + `countries.md`（Tier 1：日/韩/俄/法/德/英/美；Tier 2：其他）。拿不准先 WebSearch 确认。
+- **定报告语言**（原则 9）：默认跟随提问语言；用户要「当地语言」→ 用对应 `template-xx.md`；语言不同则准备「当地语言速览」段。
+- 识别是简称 / 全称 / 集团 / 上市公司名；先 WebSearch 确认标准全称（中国如「字节跳动」→「北京字节跳动科技有限公司」；海外如「Stripe」→「Stripe, Inc.」、日本「任天堂」→「任天堂株式会社」），避免同名误导。
+- 上市公司记录股票代码与交易所（A股 / 港股 / 美股 / 东证 / KOSPI·KOSDAQ / MOEX / Euronext / XETRA / 伦交所等）。
+- 同时记录「招聘主体名」（招聘页/合同上的签约公司名，海外注意 staffing agency / EOR / 派遣·용역·業務委託），后面要和注册主体比对——**不一致就是重要信号**。
 
-### Step 2 — 工商基础信息
-按 `references/data-sources.md` 的「工商信息」检索，优先级：爱企查 → 企查查 → 国家企业信用信息公示系统。收集：
-公司全称 / 曾用名 / 英文名；成立日期；注册资本（币种、认缴 vs 实缴）；法定代表人；注册地址 + 实际办公地址；人员规模（参保人数 / 官网区间）；是否上市（A股/港股/美股/未上市 + 代码）。
+### Step 2 — 工商 / 注册基础信息
+按国家查 `references/data-sources.md`（中国）、`references/data-sources-global.md`（美/英等）或 `references/countries.md` 第四节（日/韩/俄/法/德，Tier 2 见第五节）的「登记 / 注册信息」。
+- 中国优先级：爱企查 → 企查查 → 国家企业信用信息公示系统。
+- 海外优先级：**当地官方登记处（L1）** → 当地监管/交易所披露 → 本地信用聚合（Rusprofile / Pappers / North Data 等）→ 国际聚合（OpenCorporates）→ 公司官网 / 年报。
+  - 日本：法人番号公表サイト / 登記 / EDINET；韩国：인터넷등기소 / 사업자등록번호 조회 / DART；俄罗斯：ЕГРЮЛ / ГИР БО；法国：annuaire-entreprises.data.gouv.fr / INPI RNE / Infogreffe；德国：Handelsregister / Unternehmensregister / Bundesanzeiger；英国：Companies House；美国：州注册处 / SEC EDGAR。
+收集：公司全称 / 曾用名 / 本地语名与英文名；成立日期；注册资本或 entity type + shares / 資本金 / 자본금 / уставный капитал / capital social / Stammkapital；法定代表人（或 CEO / 代表取締役 / 대표이사 / генеральный директор / représentant légal / Geschäftsführer）；注册地址 + 实际办公地址；人员规模（中国：参保人数；海外：有報「従業員数」/ DART「직원 수」/ 法国 effectif / 德国 Mitarbeiterzahl / 俄罗斯 численность / 10-K「Employees」/ LinkedIn 区间）；是否上市（股票代码 + 交易所）。
+海外公司没有「注册资本 / 参保人数」时按 `countries.md` 第四节和 `credibility.md` 第五、六节口径替代，**不要把中国字段名硬套上去**；**每个字段注明来源级别（L1–L4）**。
 
 ### Step 3 — 真实性核验与置信度评级（核心，必做）
-按 `references/credibility.md`：
-- 收集核验证据：参保人数与宣称规模是否匹配、实缴资本、注册地址类型、成立年限、分支机构/对外投资、招聘主体一致性、司法/失信/行政处罚、欠薪/裁员/收费实习舆情。
+按 `references/credibility.md`（海外公司共看第五节「海外口径适配」与第六节「各国口径与本地红旗」）：
+- 收集核验证据：参保人数或 headcount 与宣称规模是否匹配、实缴资本 / 注册处文件、注册地址类型、成立年限、分支机构/对外投资、招聘主体一致性、司法/监管处罚、欠薪/裁员/收费实习舆情。
+- **来源必须来自当地可靠渠道（L1–L3）**；只用 L4 国际聚合站的结论最高 C 级。
 - 按评分表（0–100）打「真实性总分」，输出等级：
   - **A 可信（80+）**：多源一致，实体经营明确
   - **B 基本可信（60–79）**：有小疑点，需核实合同主体
@@ -56,53 +77,63 @@ description: 输入公司名称，产出一份带置信度评级、可溯源的�
   - **D 高风险（<40）**：红旗明显，建议避开或只作了解
 - 评分表每行「观察」都要能回溯到来源（写在格子里或括号里）；没有来源的数字不写，改成「未检索到」。
 - 列出「红旗清单」（命中哪条、依据来源），以及「建议进一步核实的问题」。
+- **本地来源核查结果直接决定置信度与等级上限**：拿不到当地官方登记 → 置信度不得标「高」，真实性最高 C，并在报告顶部写明「未能核实当地官方登记」。
 
 ### Step 4 — 融资轮次
 - 未上市：爱企查「融资历史」、IT 桔子、36 氪，确定当前轮次（天使/Pre-A/A/B/C/D/战略投资/并购）、最近一轮时间、金额、投资方。
+- 海外：Crunchbase / Dealroom / TechCrunch / 公司新闻稿 / SEC Form D。
 - 已上市：写板块/代码/上市日期，轮次栏填「已 IPO」。
 - 无记录：标注「未披露融资 / 疑似未融资（非创投型企业）」。
 
 ### Step 5 — 股权关系
 - **控股企业**：该公司为控股股东/实际控制的企业（持股 ≥50% 或协议控制）。
 - **对外投资企业**：对外持股全部企业（含参股），列主要标的 + 持股比例；超过 10 家注明「共 N 家，列主要」。
+- 海外：SEC 10-K Exhibit 21 / DEF 14A / 13D-G、Companies House PSC、OpenCorporates。
 - 股东结构里的异常（自然人代持、频繁变更、多层嵌套）要写进 Step 3 红旗。
 
 ### Step 6 — 高管（法定代表人 / 董事长）
 - 爱企查「主要人员」、官网「管理团队」、年报（上市）、新闻稿。
-- 分别给「法定代表人」与「董事长 / CEO」，并说明关系。
+- 海外：SEC DEF 14A「Directors and Executive Officers」、官网 leadership / about 页、LinkedIn、Crunchbase People。
+- 分别给「法定代表人」与「董事长 / CEO」，并说明关系（美国公司没有「法定代表人」，写 CEO 或 authorized officer）。
 
 ### Step 7 — 在招岗位查找与解读（核心，必做）
-按 `references/job-search.md`：
-- 来源：公司官方招聘/校招官网、BOSS 直聘、牛客网校招、猎聘/智联、实习僧。
+按 `references/job-search.md`（非英语国家本地招聘平台见 `countries.md` 第四、五节）：
+- 来源：公司官方招聘/校招官网、BOSS 直聘、牛客网校招、猎聘/智联、实习僧；**海外**用公司 careers 页（Workday/Greenhouse/Lever/Ashby）、LinkedIn Jobs、Indeed、Glassdoor、Handshake（校招）、Wellfound / YC（初创），并**优先使用当地平台**：日本 ハローワーク / リクナビ / Wantedly；韩国 사람인 / 잡코리아 / 원티드；俄罗斯 hh.ru / SuperJob / Habr Career（LinkedIn 在俄被屏蔽）；法国 France Travail / Welcome to the Jungle / Apec / JobTeaser；德国 StepStone / Arbeitsagentur / Xing / Absolventa；英国 Reed / Totaljobs / Gradcracker。
+- 岗位类别按当地习惯对应「校招 / 实习 / 社招」：日 新卒 / インターン / 中途；韩 신입 / 인턴 / 경력；法 Jeunes diplômés / Stage / CDI；德 Berufseinsteiger / Praktikum / Berufserfahrene；俄 Выпускники / Стажировка / Опытные специалисты。
 - 按 **校招 / 实习 / 社招** 三类拆分，每类 1–8 个典型岗位，**三类都要出现，不得整类省略**（面向在校生时，社招可只列 1–2 条代表岗位并标「需 X 年经验，应届不适合」）。
 - 每个岗位必须给出：岗位名 / 地点 / 薪资区间（有公开才写）/ 学历要求 / **发布时间或更新日期** / 来源。页面没写发布日期，写「未标注发布时间（检索日 YYYY-MM-DD 在招）」。
-- 每个岗位都要有 **门槛判断**（年级/学历/经验/院校，如「大一不可投」「本科可投不卡院校」「要求硕士」），即使结论是「不适合你」。
+- 每个岗位都要有 **门槛判断**（年级/学历/经验/院校，如「大一不可投」「本科可投不卡院校」「要求硕士」；**海外**看 work authorization / visa sponsorship、degree、years of experience、year in school；日本看 学年・新卒区分，韩国看 신입/경력，法国看 alternance/stage 年级要求），即使结论是「不适合你」。
 - 每个重点岗位做「需求解读」：职责一句话 + 硬性要求（学历/专业/技能栈/经验）+ 隐性要求（出差、加班、驻场）。
 - 岗位链接只能是这次检索里实际出现的 URL；拿不到就只写平台名（如「牛客网讨论帖」），**不编造链接/帖子编号/岗位编号**。
-- 标出「假岗位 / 收费陷阱」信号（见 job-search.md 红旗），有则明确提示。
+- 标出「假岗位 / 收费陷阱」信号（见 job-search.md 红旗；各国本地红旗见 credibility.md 第六节），有则明确提示。
 - 注明招聘信息时效（一般只采信近 1–3 个月）。
+- **当地平台 0 条时**：写「未检索到当地平台在招岗位（已查：…）」；国际平台有、当地平台没有的，单独标注「仅国际平台可见，未见当地平台佐证」，**不能算作当地在招**。
 
 ### Step 8 — 面试常见问题（可选，用户问面试/投递时才做）
-- 从牛客网面经、看准网面试、知乎、小红书归纳；按 通用题 / 专业岗题 / 实习校招专项（笔试题型、群面）分组。
+- 从牛客网面经、看准网面试、知乎、小红书归纳（**海外**：Glassdoor Interview Questions、Blind、LeetCode Discuss、Reddit；**本地语来源优先**：日本 OpenWork / 転職会議、韩国 잡플래닛 / 블라인드、法国 Glassdoor FR、德国 Kununu、俄罗斯 Dream Job / Habr）；按 通用题 / 专业岗题 / 实习校招专项（笔试题型、群面）分组。
 - **「通用题」必给至少 3 条**（自我介绍、为什么选这家/这个行业、职业规划、反问面试官），即使面经样本很少也要写；专业题按样本给。
 - 样本有限时标注「面经来自牛客/看准，样本有限，仅供参考」；面经链接/帖子 ID 必须真实，不确定就只写「牛客讨论帖」。
 
 ### Step 9 — 上班制度与福利待遇
-- 来源：看准网、职友集、脉脉、BOSS 直聘公司页、牛客评价。
-- 工时（双休/大小周/996）、打卡、远程/弹性、加班强度（注明「员工爆料，个体差异大」）。
-- 福利：五险一金基数、餐补/交通/住宿、期权、年假、培训；区分「标称福利」与「员工实测」。
+- 来源：看准网、职友集、脉脉、BOSS 直聘公司页、牛客评价（**海外**：Glassdoor、Indeed Reviews、Comparably、Blind、Levels.fyi；**本地语来源优先**：日本 OpenWork / 転職会議、韩国 잡플래닛 / 크레딧잡、法国 Welcome to the Jungle、德国 Kununu、俄罗斯 Dream Job / hh.ru）。
+- 工时（双休/大小周/996；日本 残業・サービス残業、韩国 야근·주 52시간、法国 35h·RTT、德国 Gleitzeit、俄罗斯 переработки）、打卡、远程/弹性、加班强度（注明「员工爆料，个体差异大」）。
+- 福利：五险一金基数、餐补/交通/住宿、期权、年假、培训；海外对应 社保/健康保险、401(k)、RSU、PTO、mutuelle、corporate benefits、ДМС；区分「标称福利」与「员工实测」。
 
 ### Step 10 — 简历匹配与重排（可选，仅在用户提供了简历或明确要求时做）
 按 `references/resume-match.md`：从 JD 抽关键词 → 与简历做命中/缺口分析 → **只重组已有经历、不编造** → 输出针对该岗位的投递版建议（重排顺序、改写措辞、ATS 友好格式）。命中率可先跑 `scripts/gap.py` 粗算。
 
 ### Step 11 — 汇总输出
-- 用下方模板生成报告。
-- 顶部放：检索日期 + 真实性结论 + 数据置信度 + 主要来源。
+- 用下方模板生成报告；**语言模板对照**（`references/countries.md` 第七节）：
+  - 中文 → 本文件内嵌中文模板
+  - 英文 → `template-en.md`
+  - 日 / 韩 / 法 / 俄 / 德文（用户用该国语言提问，或要求「当地语言」）→ `template-ja.md` / `template-ko.md` / `template-fr.md` / `template-ru.md` / `template-de.md`
+  - 报告语言与公司所在国语言不同 → 主报告后附 **当地语言速览**（10–15 行：结论 / 红旗 / 投递建议，用公司所在国语言）；Tier 2 无模板语言 → 速览用英文并注明「暂无该国语言模板」。
+- 顶部放：检索日期 + 真实性结论 + 数据置信度 + 主要来源；**紧跟「本地权威来源核查」区块**（写清哪些当地官方源/本地平台拿到了、哪些没拿到及原因；没拿到当地官方源时，顶部注明「未能核实当地官方登记」并把置信度降到中/低）。
 - 生成后**自检**（必做，二选一）：
-  - 能执行命令时：跑 `python scripts/scorecard.py 报告.md`，<70 分按提示补齐；
+  - 能执行命令时：跑 `python scripts/scorecard.py 报告.md`（自动识别 7 种语言），<70 分按提示补齐；
   - 不能执行命令（用户没 Python / 没终端 / 用的是纯对话窗口）时：改用 `references/quickstart-nocode.md` 的「人工自检清单」逐项核对，不达标先补齐再交付。**不要因为跑不了脚本就跳过自检。**
 - 用户不懂技术（如文科生、非技术岗）时：用大白话写结论，专业词首次出现加括号解释；不堆工商术语。
-- 末尾放免责声明。
+- 末尾放免责声明（外文报告用对应模板的免责声明段）。
 
 ## Workflow（模式 B：反向找岗 · 按技能和城市找正常公司）
 
@@ -135,9 +166,11 @@ description: 输入公司名称，产出一份带置信度评级、可溯源的�
 
 ## 输出模板（模式 A）
 
+> 中文报告用下面模板；英文 → `references/template-en.md`；日 / 韩 / 法 / 俄 / 德 → `references/template-{ja,ko,fr,ru,de}.md`（同样结构与字段，仅语言不同）。**本地权威来源核查区块任何语言都不能删。**
+
 ```
 # 【公司全称】企业情报报告
-> 检索日期：YYYY-MM-DD ｜ 主要来源：爱企查 / 企查查 / 官方公示系统 / BOSS直聘 / 牛客 / 看准 等
+> 检索日期：YYYY-MM-DD ｜ 主要来源：爱企查 / 企查查 / 官方公示系统 / BOSS直聘 / 牛客 / 看准 等（海外：本地官方登记处 / 交易所披露 / 当地招聘平台 / 当地评价站；如日本 法人番号公表サイト / EDINET / ハローワーク / OpenWork）
 > 真实性结论：A 可信 / B 基本可信 / C 存疑 / D 高风险（总分 xx/100）
 > 数据置信度：高（多源一致）/ 中（部分单源）/ 低（缺口较多）
 > 用户背景：大一 / 目标岗位：嵌入式实习（只写必要背景，不写真实姓名）
@@ -146,6 +179,15 @@ description: 输入公司名称，产出一份带置信度评级、可溯源的�
 - 这是家什么公司：……
 - 能不能去 / 要不要投：……（结合真实性等级 + 岗位质量）
 - 需要注意的 1–3 件事：……
+
+## 本地权威来源核查（海外公司必填；中国公司写中国官方源核对情况）
+> 逐项写清拿到没有、拿不到的原因、用什么替代（规则见 `references/countries.md` 第三节）。
+| 本地权威来源 | 取得情况 | 说明（拿到什么 / 拿不到的原因 / 替代来源） |
+|---|---|---|
+| 当地官方登记处（如 法人番号公表サイト / DART / ЕГРЮЛ / INPI / Handelsregister / Companies House） | 已取得 / 部分取得 / 未取得 | …… |
+| 交易所 / 监管披露（如 EDINET / DART / SEC EDGAR） | 已取得 / 部分取得 / 未取得 | …… |
+| 当地招聘平台 / 公司本地官网 | 已取得 / 部分取得 / 未取得 | …… |
+| 当地员工评价 / 本地媒体 | 已取得 / 部分取得 / 未取得 | …… |
 
 ## 一、工商基础信息
 | 字段 | 内容 | 来源 |
@@ -214,13 +256,17 @@ description: 输入公司名称，产出一份带置信度评级、可溯源的�
 
 ## Resources
 
-- `references/data-sources.md`：各字段对应数据源、检索式、抓取注意事项（必读）。
-- `references/credibility.md`：真实性核验评分表、红旗清单、等级标准（必读）。
+- `references/countries.md`：**多国本地数据源 + 本地语言适配 + 来源拿不到时的降级协议**（日/韩/俄/法/德/英/美详情，Tier 2 国家表，当地语言检索词；海外公司必读）。
+- `references/data-sources.md`：中国公司各字段数据源、检索式、抓取注意事项（必读）。
+- `references/data-sources-global.md`：**海外公司**通用数据源（美/英/欧/加/澳/新/中国香港）、检索式与口径。
+- `references/template-en.md`：英文报告输出模板。
+- `references/template-ja.md` / `template-ko.md` / `template-fr.md` / `template-ru.md` / `template-de.md`：日 / 韩 / 法 / 俄 / 德文报告模板（当地语言提问或用户要「当地语言」时用）。
+- `references/credibility.md`：真实性核验评分表、红旗清单、等级标准（必读；海外口径见第五节，各国口径与本地红旗见第六节）。
 - `references/job-search.md`：岗位查找渠道、三类岗位写法、门槛判断、假岗位识别（必读）。
 - `references/job-discovery.md`：**反向找岗**（技能+城市 → 按规模列正常公司、真实性初筛、避坑区、输出模板与自检）（模式 B 必读）。
 - `references/resume-match.md`：简历匹配与重排规则（可选模块）。
 - `references/quickstart-nocode.md`：零代码上手指南 + 人工自检清单（用户不会 Python 时用）。
-- `scripts/scorecard.py`：报告自检脚本（**可选**，不能执行就用人工自检清单）。
+- `scripts/scorecard.py`：报告自检脚本（**可选**，支持中/英/日/韩/法/俄/德 7 种语言自动识别；不能执行就用人工自检清单）。
 - `scripts/gap.py`：简历 vs JD 关键词命中率粗算（**可选**）。
 - `scripts/render.py`：报告转单文件 HTML（可打印 PDF，**可选**；跑不了就让 AI 直接输出 HTML/Word）。
-- `examples/`：两份样例报告，展示期望格式。
+- `examples/`：样例报告（中文 A/D 级、英文 A 级、日文 A 级），展示期望格式。

@@ -71,3 +71,52 @@
 - 评分表每行的「观察」必须带来源（写在同格或紧邻括号，例：`参保 86 人（来源：爱企查，2026-12-20）`）；引用的数字找不到来源就不写具体值，改「未检索到」。司法数量、舆情条数、加班强度这类「观察」同样要带。
 - 来源日期统一 `YYYY-MM-DD`；页面只给到月份的写 `YYYY-MM`，不自己补日。
 - 引用的 URL、帖子/岗位编号、案件编号必须是本次检索实际见到的原文；无法确认就只写「企查查司法风险页 / 牛客讨论帖（标题）」等，**不编造链接或编号**。
+
+## 五、海外公司口径适配（Global）
+
+海外（美/英/欧/加/澳/新/中国香港等）没有中国的工商字段，**同一张评分表照用，但取数口径换成下表**，不要因为「查不到参保人数/注册资本」就扣分：
+
+| 维度 | 中国口径 | 海外口径（替代） |
+|------|---------|-----------------|
+| 工商一致性 15 | 名称、法人、地址、经营状态 | 注册处（州 Secretary of State / Companies House / 各国注册处）的名称、entity type、注册地址、status（Active / Dissolved / Struck off）；SEC EDGAR 文件一致 |
+| 实体经营证据 20 | 参保人数 vs 宣称规模、实缴资本、成立年限 | **headcount**（10-K「Employees」/ LinkedIn 人数区间 / 注册处文件）vs 宣称规模；成立年限；官网/产品/客户案例；融资到账 |
+| 招聘主体一致性 15 | 招聘页公司名 vs 工商主体 | 招聘页 / offer 上的雇主 vs 注册实体；是否 staffing agency / EOR / 1099 合同工而非 W-2 雇员 |
+| 司法与信用 15 | 失信、被执行、行政处罚、劳动争议 | 法院记录（CourtListener / PACER / Find a Case）、FTC / SEC / 州总检察长处罚、BBB 投诉、OFAC / SAM 排除名单 |
+| 舆情口碑 20 | 黑猫、知乎、小红书投诉 | Glassdoor、Indeed Reviews、Blind、Reddit、Trustpilot 的欠薪 / 裁员 / 假招聘 / 无薪实习 / 培训费投诉 |
+| 融资 / 背书 15 | 投资方、上市、国资背景 | Crunchbase / Dealroom / SEC Form D / 知名 VC / 上市（NYSE/NASDAQ/LSE 等） |
+
+**判定口径（海外）**：
+
+- 美国公司「注册代理地址」是法定常态 → **不当作虚拟地址红旗**；英国注册地址也常见注册代理/会计事务所地址。
+- 没有公开 headcount 时，用 LinkedIn 区间（如 51–200）+ 样本说明 → 置信度标中，不判 D。
+- 上市公司的 10-K「Employees」最硬；LinkedIn 人数只作区间参考，写「约/区间」不凑整。
+- 红旗新增（海外常见）：
+  - [ ] 无薪实习 / 「unpaid internship」长期招人，或无薪试岗
+  - [ ] 假招聘 / ghost job（常年挂岗位但不招）
+  - [ ] 「先交培训费 / 买设备 / 押金」→ 直接 D 级（同中国「收费实习」）
+  - [ ] 承诺 H-1B / 工签担保但无公开记录（H-1B 数据、USCIS 记录）
+  - [ ] 把雇员标成 1099 contractor 规避社保 / 最低工资
+  - [ ] 公司注册不到 1 年、无官网无产品，却大量招人
+
+**写作要求（海外）**：报告顶部来源写当地站名（如 法務省登記 / 法人番号公表サイト / EDINET / DART / ЕГРЮЛ / INPI / Handelsregister / Companies House / SEC EDGAR 等）+ 检索日期；英文 / 日文 / 韩文 / 法文 / 俄文 / 德文报告的固定句式见 `references/template-en.md` 等语言模板。
+
+---
+
+## 六、各国口径与本地红旗（Tier 1）
+
+同一张评分表照用；取数口径与本地红旗如下（详细本地来源见 `references/countries.md` 第四节）：
+
+| 国家 | 资本口径 | 人员口径 | 法人代表口径 | 注册号 | 本地红旗（命中即写进报告） |
+|---|---|---|---|---|---|
+| 日本 | 資本金 | 従業員数（有報 / 公式 / 求人票） | 代表取締役 | 法人番号（13 位） | 名義貸し、偽装請負 / 業務委託、実質就労の無給インターン、サービス残業・パワハラ、高収入・未経験OK 勧誘、有料紹介 |
+| 韩国 | 자본금 | 직원 수（DART 사업보고서） | 대표이사 | 사업자등록번호（10 位） | 다단계·취업 사기（교육비/보증금）、무급 인턴、파견·용역、프리랜서 3.3% 契约代替 근로계약、「경력만」+ 高价培训、보험/설계사 包装成 정규직 |
+| 俄罗斯 | уставный капитал | среднесписочная численность | генеральный директор | ИНН + ОГРН | фирма-однодневка、массовый адрес、номинальный директор、зарплата в конверте、договор ГПХ / самозанятый 代替 трудовой договор、扣押护照、收费「трудоустройство / обучение」 |
+| 法国 | capital social | effectif（区间） | représentant légal / président | SIREN（9）/ SIRET（14） | **超过 2 个月的实习未依法发 gratification**、fausse offre d'emploi、formation payante、auto-entrepreneur / prestataire 代替 CDI/CDD、travail dissimulé（URSSAF） |
+| 德国 | Stammkapital（GmbH ≥ €25,000） | Mitarbeiterzahl | Geschäftsführer | HRB / HRA | Scheinselbstständigkeit、无薪实习滥用（仅强制实习 / 定向入职 / 6 周试工等法定情形）、收费中介、Ausbildung 收费、Minijob 规避社保 |
+| 英国 | issued share capital | average number of employees（accounts） | directors / PSC | Companies House number | 无薪实习（构成 worker 应得 NMW）、umbrella company、IR35 假自雇、收费培训 / pay for work |
+| 美国 | entity type + authorized shares | 10-K「Employees」/ LinkedIn 区间 | CEO / authorized officer | 州注册号 / EIN | 无薪实习、ghost job、培训费 / 押金、H-1B 虚假承诺、1099 误分类 |
+
+**共用原则**：
+- 当地官方登记源拿不到 → 置信度不得标「高」，真实性最高 C，并在报告顶部与「本地权威来源核查」里写明「未能核实当地官方登记，结论基于二手来源」。
+- 只用国际聚合站（L4：OpenCorporates / LinkedIn / Glassdoor 全球站）→ 同样最高 C。
+- 本地红旗的措辞同第四节：写「公开信息显示存在较高风险，建议谨慎/避开」，不写「骗子公司」等定性词。

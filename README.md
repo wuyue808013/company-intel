@@ -2,9 +2,14 @@
 
 **一句话**：输入一个公司名，返回一份带「真实性评级 + 数据置信度 + 来源溯源」的情报报告——这家公司靠不靠谱、在招什么岗、面试会问什么、待遇怎么样。
 
-给求职者（尤其在校生/找实习的人）用的 AI 技能（Skill），纯公开数据、不依赖付费 API。
+给求职者（尤其在校生/找实习的人）用的 AI 技能（Skill），纯公开数据、不依赖付费 API。**支持中国大陆 + 全球主流市场**：美国 / 英国 / 日本 / 韩国 / 俄罗斯 / 法国 / 德国（Tier 1，含本地语言报告模板）以及加拿大 / 澳大利亚 / 新加坡 / 中国香港 / 中国台湾 / 印度 / 巴西 / 西班牙 / 意大利 / 荷兰等（Tier 2）。
+
+**报告语言**：默认跟随你提问的语言（中文问 → 中文，英文问 → 英文）；用日 / 韩 / 法 / 俄 / 德文提问或要求「用当地语言」→ 整篇用当地语言模板输出；报告语言与公司所在国语言不同时，自动附一段**当地语言速览**。
+
+**本地来源是硬要求**：每个国家优先用当地官方登记处、当地招聘平台、当地员工评价站；报告里有固定「本地权威来源核查」区块，写清哪些来源拿到了、哪些没拿到及原因（需登录 / 付费墙 / 无法访问 / 搜不到）。**拿不到当地官方源时会明说并降低置信度，不编造。**
 
 > 适用产品：任何支持 `SKILL.md` 协议（一套给 AI 助手的技能说明文件）的 AI 助手，如 WorkBuddy、Claude Code、Cursor 等。
+> 🌐 English quick start: jump to [English](#english). Works for both Chinese and overseas companies.
 
 ---
 
@@ -102,29 +107,84 @@ Windows 可直接把仓库文件夹复制到 `C:\Users\<你的用户名>\.workbu
 - `我会 STM32 和 Python，想在广州/深圳找嵌入式实习，按规模列一下值得投的正常公司（不要皮包公司）`
 - `按我的技能（新媒体运营）在广州找 20–200 人的正常公司，要真的在招人的`
 - `这是我投的岗位 JD 和我的简历，帮我看看匹配度、按它重排一下简历`
+- **查外国公司（本地来源 + 当地语言）**：
+  - `用 company-intel 查一下 任天堂，我想投日本组込み实习，用日语写报告`
+  - `「スズキ株式会社」を現地語で調査して（法人番号・EDINET・ハローワーク・OpenWork を使って）`
+  - `Check 삼성전자 for me — use DART, 사업자등록번호, 사람인, 잡플래닛; write in Korean`
+  - `Vérifie la société [X] en France : SIREN, INPI, BODACC, France Travail, Glassdoor FR — réponds en français`
+  - `Проверь компанию [X] по ЕГРЮЛ, ГИР БО, hh.ru — ответь по-русски`
+  - `查一下 [德国公司] 靠不靠谱，用德语出报告（Handelsregister / Bundesanzeiger / StepStone / Kununu）`
+  - 也可以用中文问外国公司 → 出中文报告 + 当地语言速览
 
 ## 仓库结构
 
 ```
 company-intel/
-├─ SKILL.md                     # 主流程与输出模板（AI 读取的入口）
+├─ SKILL.md                     # 主流程与中文输出模板（AI 读取的入口）
 ├─ README.md
 ├─ LICENSE                      # MIT
 ├─ CHANGELOG.md
 ├─ references/
-│  ├─ data-sources.md           # 各字段去哪查、检索式、反爬应对
-│  ├─ credibility.md            # 真实性评分表（100 分 6 维）、红旗清单、评级标准
+│  ├─ data-sources.md           # 中国：各字段去哪查、检索式、反爬应对
+│  ├─ data-sources-global.md    # 海外通用：注册处、SEC、Glassdoor 等
+│  ├─ countries.md              # 多国本地数据源 + 本地语言适配 + 来源拿不到时的降级协议
+│  ├─ template-en.md            # 英文报告模板
+│  ├─ template-ja.md            # 日语报告模板
+│  ├─ template-ko.md            # 韩语报告模板
+│  ├─ template-fr.md            # 法语报告模板
+│  ├─ template-ru.md            # 俄语报告模板
+│  ├─ template-de.md            # 德语报告模板
+│  ├─ credibility.md            # 真实性评分表（100 分 6 维）、红旗清单、评级标准（含各国口径）
 │  ├─ job-search.md             # 岗位查找、门槛判断、假岗位识别
 │  ├─ job-discovery.md          # 反向找岗：技能+城市 → 按规模列正常公司（含避坑区）
+│  ├─ quickstart-nocode.md      # 零代码上手指南 + 人工自检清单
 │  └─ resume-match.md           # 简历匹配与重排规则（可选）
 ├─ scripts/
-│  ├─ scorecard.py              # 报告自检（字段/来源/日期/结论是否齐全，0–100 分）
+│  ├─ scorecard.py              # 报告自检（支持中/英/日/韩/法/俄/德 7 种语言，0–100 分）
 │  ├─ gap.py                    # 简历 vs JD 关键词命中率粗算
 │  └─ render.py                 # Markdown 报告 → 单文件 HTML（可打印 PDF）
 └─ examples/
-   ├─ sample_ai_company.md      # A 级样例
-   └─ sample_high_risk.md       # D 级样例
+   ├─ sample_ai_company.md      # A 级样例（中文）
+   ├─ sample_high_risk.md       # D 级样例（中文）
+   ├─ sample_en_company.md      # A 级样例（英文）
+   └─ sample_ja_company.md      # A 级样例（日文 · 日本公司格式）
 ```
+
+## English
+
+Company Intelligence works for **mainland China and global markets** — Tier 1 with full local-language templates: **US, UK, Japan, South Korea, Russia, France, Germany**; Tier 2 (local registries + local job boards, English/Chinese report): Canada, Australia, Singapore, Hong Kong China, Taiwan China, India, Brazil, Spain, Italy, Netherlands and more.
+
+**Report language**: follows your question by default (English question → English report). Ask in Japanese / Korean / French / Russian / German — or say "write it in the local language" — and you get a full local-language report from the matching template (`template-ja.md` / `template-ko.md` / `template-fr.md` / `template-ru.md` / `template-de.md`). If the report language differs from the company's country language, a short local-language snapshot is appended.
+
+**Local sources are mandatory**: every country starts from its **own** official registry, local job boards and local review sites (e.g. Japan: 法人番号公表サイト / EDINET / ハローワーク / OpenWork; Korea: DART / 인터넷등기소 / 사람인 / 잡플래닛; Russia: ЕГРЮЛ / ГИР БО / hh.ru; France: annuaire-entreprises.data.gouv.fr / INPI RNE / BODACC / France Travail; Germany: Handelsregister / Bundesanzeiger / StepStone / Kununu; UK: Companies House; US: state registry / SEC EDGAR). International aggregators (OpenCorporates, LinkedIn, Glassdoor global) are supplements only. The report always includes a **Local Sources Check** block: what was obtained, what was not, and why (login wall / paywall / blocked / no result / language). **If local official sources cannot be retrieved, the report says so and downgrades data confidence — never "High".**
+
+**What it does**
+
+- **Verdict first**: credibility grade **A–D** + 0–100 score + data-confidence level, on top of the report.
+- **Credibility check** (must-do): registration facts, headcount vs claimed size, recruiting entity consistency, court/regulator records, employee complaints; every fact carries a source + retrieval date; missing data is labelled "Not found", never invented.
+- **Open roles**: campus / internship / full-time, each with location, salary (if public), posting date, source and an **Eligibility** call (year in school, degree, work authorization / visa sponsorship).
+- **Interview questions** (general ≥ 3 + role-specific) and working-hours/benefits from public reviews.
+- **Resume match** (optional): reorders your real experience to a JD — never fabricates anything.
+- **Reverse job search** (optional): give your skills + city and get credible companies hiring there, grouped by size, with an "avoid list" for red-flag employers.
+
+**Local data sources** (free/public): country-specific registries and regulators (see [`references/countries.md`](references/countries.md)), UK Companies House, SEC EDGAR, OpenCorporates, Crunchbase / Dealroom, local courts and regulators, local job boards (StepStone, Welcome to the Jungle, hh.ru, 사람인, ハローワーク, Reed, Handshake, …), local review sites (Kununu, Glassdoor FR, 잡플래닛, OpenWork, …), Blind / Levels.fyi. Generic list and query templates: [`references/data-sources-global.md`](references/data-sources-global.md) and [`references/countries.md`](references/countries.md).
+
+**Try it**
+
+```
+Use company-intel to check whether Acme Robotics Inc. is legit — I'm a freshman applying for an embedded internship.
+Find open campus and internship roles at Stripe and tell me if they accept first-year students.
+Show me the interview questions and working hours for [company].
+I know embedded C and Python — list credible companies hiring internships in Boston, grouped by size (no sketchy employers).
+Check 任天堂 in Japan using 法人番号 / EDINET / ハローワーク / OpenWork and write the report in Japanese.
+Vérifie [société] en France (SIREN, INPI, BODACC, France Travail, Glassdoor FR) et réponds en français.
+Проверь [компанию] по ЕГРЮЛ, ГИР БО, hh.ru и ответь по-русски.
+Prüfe [Firma] in Deutschland (Handelsregister, Bundesanzeiger, StepStone, Kununu) und antworte auf Deutsch.
+```
+
+No Python required: paste `SKILL.md` into any AI chat box and ask (see the中文「零代码版」section). Optional scripts are standard-library only (Python 3.8+).
+
+**Example output**: [`examples/sample_en_company.md`](examples/sample_en_company.md) (English), [`examples/sample_ja_company.md`](examples/sample_ja_company.md) (Japanese) — fictional companies, demo only.
 
 ## 可选脚本（不会 Python 可跳过）
 
@@ -143,7 +203,9 @@ python scripts/render.py examples/sample_ai_company.md
 
 ## 准确性说明与免责声明
 
-- 所有数据来自公开渠道（爱企查、企查查/国家企业信用信息公示系统、IT 桔子、BOSS 直聘、牛客、看准网、黑猫投诉等），**免费公开数据会有滞后与缺口**。
+- 所有数据来自公开渠道（中国：爱企查、企查查/国家企业信用信息公示系统、IT 桔子、BOSS 直聘、牛客、看准网、黑猫投诉等；海外：各国官方登记处与监管/交易所披露、当地招聘平台、当地员工评价站、SEC EDGAR、Companies House、OpenCorporates、Crunchbase、CourtListener、Glassdoor、Indeed 等），**免费公开数据会有滞后与缺口**。
+- **当地官方来源拿不到时，报告会明确写出（未取得 / 原因 / 替代来源）并降低数据置信度**，不会假装核实过；只用国际聚合站的结论最高 C 级。
+- Tier 2 国家（西班牙、意大利、荷兰、巴西、中东、东南亚等）**没有本地语言模板**，报告按中文 / 英文输出，需要当地语言时仅给英文速览并注明「暂无该国语言模板」。
 - 报告中的真实性评级是**基于公开信息的推断**，不构成对任何企业的法律定性或投资建议。
 - 只使用公开页面，不登录、不绕过验证码、不做高频抓取。
 - 只查企业公开信息，不查个人隐私、不做人肉调查。
